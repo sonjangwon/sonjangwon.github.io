@@ -385,7 +385,7 @@ code { font-family: var(--mono); font-size: 12px; background: var(--tag); paddin
       <tr><td>배포</td><td>포털·Power Platform 구성</td><td class="aws">AWS SAM 템플릿 하나로 전체 재현·삭제</td></tr>
     </table>
     <div class="honest">
-      <strong>사용자 조회 방식의 차이</strong> — AWS 버전에는 Azure 버전의 Copilot 대화형 에이전트가 없습니다. 대신 누구나 열 수 있는 웹 페이지에서 제품·상태·관리자 분류로 거르고 검색합니다. 대화형 조회(REST API)는 다음 단계로 계획되어 있고 아직 구현하지 않았습니다.
+      <strong>사용자 조회 방식의 차이</strong> — AWS 버전에는 Azure 버전의 Copilot 대화형 에이전트가 없습니다. 대신 누구나 열 수 있는 웹 페이지에서 제품·상태·관리자 분류로 거르고 검색합니다.
     </div>
   </div>
 
@@ -399,7 +399,7 @@ code { font-family: var(--mono); font-size: 12px; background: var(--tag); paddin
         <span class="built-n">01</span>
         <div>
           <div class="built-title">AWS 서버리스 인프라 구성 <span class="built-badge">AWS SAM · IAM</span></div>
-          <div class="built-desc">Lambda 5개, EventBridge 스케줄 3개, S3, SQS·SNS, CloudWatch 경보 7개, CloudFront를 SAM 템플릿 하나로 정의했습니다. 명령 한 번으로 같은 환경을 만들고 지울 수 있어 테스트 스택과 운영 스택을 나눠 운영했습니다.</div>
+          <div class="built-desc">서비스에 필요한 AWS 리소스 전체를 SAM 템플릿, 즉 코드로 정의했습니다. 명령 한 번으로 같은 환경을 만들고 지울 수 있어 테스트 환경과 운영 환경을 나눠 운영했습니다.</div>
           <div class="built-chips"><span class="chip">함수마다 필요한 권한만 가진 IAM 역할</span><span class="chip">SSO 로그인, 액세스 키 없음</span><span class="chip">S3 수명 주기로 오래된 데이터 자동 삭제</span><span class="chip">예산 알림</span></div>
         </div>
       </li>
@@ -407,7 +407,7 @@ code { font-family: var(--mono); font-size: 12px; background: var(--tag); paddin
         <span class="built-n">02</span>
         <div>
           <div class="built-title">실패해도 스스로 복구하는 수집기 <span class="built-badge">Lambda · S3 · SQS</span></div>
-          <div class="built-desc">매일 07:00 로드맵을 수집합니다. 두 번 실행돼도 한 번만 수집하도록 S3에 "작업 중" 표시를 남기고, 15분마다 상태를 점검해 멈춘 작업을 이어서 끝냅니다. 운영 전에 강제 종료·API 오류·권한 제거를 일부러 일으켜 모두 자동 복구되는 것을 확인했습니다.</div>
+          <div class="built-desc">매일 07:00 로드맵을 수집합니다. 스케줄러가 같은 호출을 두 번 보내거나 재시도가 겹쳐도 한 번만 수집하도록 S3에 "작업 중" 표시를 남기고, 15분마다 상태를 점검해 멈춘 작업을 이어서 끝냅니다. 운영 전에 강제 종료·API 오류·권한 제거를 일부러 일으켜 모두 자동 복구되는 것을 확인했습니다.</div>
           <div class="built-chips"><span class="chip">중복 실행 방지</span><span class="chip">15분 주기 자동 복구</span><span class="chip">실패 시 경보 메일</span><span class="chip">실패 작업 재처리 도구</span></div>
         </div>
       </li>
