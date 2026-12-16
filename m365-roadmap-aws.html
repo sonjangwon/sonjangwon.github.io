@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>M365 Roadmap Agent (AWS) — 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=DM+Mono:wght@400;500&family=Fraunces:ital,wght@0,300;0,600;1,300;1,600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #f8f8f6;
+  --white: #ffffff;
+  --ink: #111111;
+  --ink2: #3a3a3a;
+  --ink3: #888888;
+  --rule: #e2e2de;
+  --accent: #1558d6;
+  --accent-lt: #eef3ff;
+  --green: #15803d;
+  --green-lt: #f0fdf4;
+  --tag: #efefeb;
+  --mono: 'DM Mono', monospace;
+  --sans: 'Noto Sans KR', sans-serif;
+  --serif: 'Fraunces', Georgia, serif;
+}
+html { font-size: 15px; }
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+.page { max-width: 960px; margin: 0 auto; padding: 72px 36px 120px; }
+
+/* TOPBAR */
+.topbar { display: flex; align-items: center; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid var(--rule); margin-bottom: 60px; }
+.topbar-id { font-family: var(--mono); font-size: 11px; color: var(--ink3); letter-spacing: 0.08em; }
+.back-link { font-family: var(--mono); font-size: 11px; color: var(--ink3); text-decoration: none; letter-spacing: 0.05em; transition: color 0.18s; display: flex; align-items: center; gap: 6px; }
+.back-link:hover { color: var(--accent); }
+.status-pill { display: flex; align-items: center; gap: 6px; background: var(--green-lt); border: 1px solid #bbf7d0; border-radius: 999px; padding: 4px 12px; }
+.status-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: blink 2.5s ease-in-out infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+.status-text { font-family: var(--mono); font-size: 10px; color: var(--green); letter-spacing: 0.1em; font-weight: 500; }
+
+/* HERO */
+.hero { margin-bottom: 64px; }
+.eyebrow { font-family: var(--mono); font-size: 11px; color: var(--ink3); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 14px; }
+.hero h1 { font-family: var(--serif); font-size: clamp(2.2rem, 5.5vw, 3.4rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.08; margin-bottom: 22px; }
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero-lead { font-size: 15px; color: var(--ink2); line-height: 1.8; margin-bottom: 26px; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 7px; }
+.tag { background: var(--tag); color: #444; font-family: var(--mono); font-size: 11px; padding: 4px 10px; border-radius: 4px; }
+.tag.hi { background: var(--accent-lt); color: var(--accent); }
+
+/* METRICS */
+.metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; margin-bottom: 64px; }
+.metric { background: var(--white); padding: 22px 16px; }
+.metric-val { font-family: var(--mono); font-size: 26px; font-weight: 500; color: var(--ink); letter-spacing: -0.03em; line-height: 1; margin-bottom: 5px; }
+.metric-val span { font-size: 13px; color: var(--accent); }
+.metric-desc { font-size: 11px; color: var(--ink3); line-height: 1.5; }
+
+/* SECTION */
+.sec { margin-bottom: 60px; }
+.sec-label { font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink3); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--rule); }
+hr { border: none; border-top: 1px solid var(--rule); margin: 0 0 56px; }
+code { font-family: var(--mono); font-size: 12px; background: var(--tag); padding: 1px 5px; border-radius: 3px; color: #333; }
+
+/* PROBLEM / SOLUTION */
+.ps { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ps-box { background: var(--white); border: 1px solid var(--rule); border-radius: 10px; padding: 22px; }
+.ps-box.sol { border-color: #bfdbfe; background: #f8faff; }
+.ps-head { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink3); margin-bottom: 14px; }
+.ps-box.sol .ps-head { color: var(--accent); }
+.ps-list { list-style: none; display: grid; gap: 9px; }
+.ps-list li { font-size: 13px; color: var(--ink2); line-height: 1.6; padding-left: 18px; position: relative; }
+.ps-list li::before { content: '—'; position: absolute; left: 0; color: #bbb; font-size: 11px; top: 1px; }
+.ps-box.sol .ps-list li::before { content: '✓'; color: var(--accent); font-size: 12px; }
+
+/* BUILT LIST */
+.built { list-style: none; }
+.built-item { display: grid; grid-template-columns: 48px 1fr; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+.built-item:last-child { border-bottom: none; }
+.built-n { font-family: var(--mono); font-size: 11px; color: var(--ink3); padding-top: 2px; }
+.built-title { font-weight: 700; font-size: 15px; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.built-badge { font-family: var(--mono); font-size: 10px; background: var(--accent-lt); color: var(--accent); padding: 2px 8px; border-radius: 4px; font-weight: 400; }
+.built-desc { font-size: 13px; color: var(--ink2); line-height: 1.75; margin-bottom: 10px; }
+.built-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { background: var(--tag); color: #555; font-family: var(--mono); font-size: 10px; padding: 3px 8px; border-radius: 3px; }
+
+/* SCREENSHOTS */
+.ss-block { margin-bottom: 40px; }
+.ss-block-label {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--ink3); margin-bottom: 12px; display: flex; align-items: center; gap: 8px;
+}
+.ss-block-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+.ss-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ss-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.ss-grid-1 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.ss-card {
+  background: var(--white); border: 1px solid var(--rule); border-radius: 10px;
+  overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s;
+}
+.ss-card:hover { border-color: #93c5fd; box-shadow: 0 4px 16px rgba(21,88,214,0.08); }
+.ss-card img { width: 100%; display: block; cursor: zoom-in; object-fit: cover; }
+.ss-card img.tall { max-height: 300px; object-position: top; }
+.ss-card img.short { max-height: 200px; }
+.ss-cap { padding: 10px 14px; border-top: 1px solid var(--rule); }
+.ss-cap-title { font-weight: 700; font-size: 12px; margin-bottom: 2px; color: var(--ink); }
+.ss-cap-sub { font-size: 10px; color: var(--ink3); font-family: var(--mono); }
+
+/* ARCH */
+.arch-flow { display: flex; align-items: flex-start; overflow-x: auto; padding: 24px 0 8px; }
+.arch-node { text-align: center; flex-shrink: 0; min-width: 96px; }
+.arch-icon { width: 48px; height: 48px; background: var(--white); border: 1.5px solid var(--rule); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin: 0 auto 6px; }
+.arch-icon.hi { border-color: #bfdbfe; background: var(--accent-lt); }
+.arch-name { font-family: var(--mono); font-size: 10px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+.arch-sub { font-size: 10px; color: var(--ink3); white-space: nowrap; margin-top: 2px; }
+.arch-arrow { flex: 1; min-width: 24px; display: flex; align-items: center; justify-content: center; padding-bottom: 26px; color: #ccc; font-size: 16px; }
+.arch-note { margin-top: 12px; background: var(--white); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 6px; padding: 12px 16px; font-size: 12px; color: var(--ink3); line-height: 1.65; }
+.arch-note strong { color: var(--ink); }
+
+/* STACK TABLE */
+.stack-tbl { width: 100%; border-collapse: collapse; }
+.stack-tbl tr { border-bottom: 1px solid var(--rule); }
+.stack-tbl tr:last-child { border-bottom: none; }
+.stack-tbl td { padding: 13px 0; font-size: 13px; vertical-align: middle; }
+.stack-tbl td:first-child { font-family: var(--mono); font-size: 10px; color: var(--ink3); width: 110px; padding-right: 20px; letter-spacing: 0.08em; text-transform: uppercase; }
+.s-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.s-chip { background: var(--white); border: 1px solid var(--rule); border-radius: 4px; padding: 3px 10px; font-family: var(--mono); font-size: 11px; color: var(--ink2); }
+
+/* PRODUCTS */
+.prod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 8px; }
+.prod-item { background: var(--white); border: 1px solid var(--rule); border-radius: 8px; padding: 9px 14px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; }
+.prod-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+/* FOOTER */
+.footer { border-top: 2px solid var(--ink); padding-top: 28px; margin-top: 72px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px; }
+.footer-left .fn { font-family: var(--serif); font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.footer-left .fr { font-size: 12px; color: var(--ink3); }
+.footer-right { font-family: var(--mono); font-size: 10px; color: var(--ink3); text-align: right; line-height: 2; letter-spacing: 0.06em; }
+
+/* LIGHTBOX */
+.lb { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88); z-index: 999; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; }
+.lb.open { display: flex; }
+.lb img { max-width: 92vw; max-height: 92vh; border-radius: 8px; box-shadow: 0 24px 80px rgba(0,0,0,0.5); object-fit: contain; }
+
+/* BOTTOM BAR */
+.bottom-bar { border-top: 2px solid var(--ink); margin-top: 72px; padding-top: 20px; display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 11px; color: var(--ink3); letter-spacing: 0.06em; }
+
+/* FADE */
+.fade { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.fade.in { opacity: 1; transform: none; }
+
+@media (max-width: 640px) {
+  .page { padding: 48px 20px 80px; }
+  .metrics { grid-template-columns: 1fr 1fr; }
+  .ps { grid-template-columns: 1fr; }
+  .ss-grid-2, .ss-grid-3 { grid-template-columns: 1fr; }
+  .topbar { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .hero h1 { font-size: 26px; }
+}
+
+/* AWS 편 추가 */
+.cmp-tbl { width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; font-size: 13px; }
+.cmp-tbl th, .cmp-tbl td { padding: 11px 14px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; line-height: 1.6; }
+.cmp-tbl tr:last-child td { border-bottom: none; }
+.cmp-tbl th { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink3); background: #fafaf8; font-weight: 500; }
+.cmp-tbl td:first-child { font-family: var(--mono); font-size: 11px; color: var(--ink3); width: 120px; }
+.cmp-tbl td.aws { color: var(--ink); }
+.honest { margin-top: 14px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 14px 18px; font-size: 13px; color: #6b4f0f; line-height: 1.75; }
+.honest strong { color: #92400e; }
+.lesson { background: var(--white); border: 1px solid var(--rule); border-radius: 10px; padding: 18px 20px; margin-bottom: 12px; }
+.lesson-title { font-weight: 700; font-size: 14px; margin-bottom: 8px; }
+.lesson dl { display: grid; grid-template-columns: 56px 1fr; gap: 4px 10px; font-size: 13px; color: var(--ink2); line-height: 1.7; }
+.lesson dt { font-family: var(--mono); font-size: 10px; color: var(--ink3); padding-top: 3px; letter-spacing: 0.08em; }
+.ss-todo { display: flex; align-items: center; justify-content: center; min-height: 200px; background: repeating-linear-gradient(45deg, #fafaf8, #fafaf8 10px, #f3f3ef 10px, #f3f3ef 20px); color: var(--ink3); font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-align: center; padding: 20px; }
+.todo-box { border: 1.5px dashed #d4d4cf; border-radius: 10px; padding: 26px; text-align: center; color: var(--ink3); font-size: 13px; background: var(--white); }
+@media (max-width: 640px) { .cmp-tbl td:first-child { width: 80px; } .cmp-tbl th, .cmp-tbl td { padding: 9px 10px; } }
+</style>
+</head>
+<body>
+
+<div class="lb" id="lb" onclick="closeLb()">
+  <img id="lb-img" src="" alt="">
+</div>
+
+<div class="page">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <span class="topbar-id">손장원 — Project 03 · AWS 편</span>
+    <a class="back-link" href="index.html">← 포트폴리오로 돌아가기</a>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero fade">
+    <h1>M365 Roadmap Agent<br><em>— AWS 재구현</em></h1>
+    <p class="hero-lead">
+      Azure로 만든 <a href="m365-roadmap-agent.html" style="color: var(--accent);">M365 Roadmap Copilot Agent</a>의 사용자 기능을 AWS 서버리스로 다시 구현했습니다.<br>
+      두 클라우드의 구성·장애 처리·보안·비용을 직접 비교하는 멀티클라우드 프로젝트입니다.<br>
+      매일 아침 로드맵을 수집해 새로 생기거나 바뀐 항목을 찾고, Amazon Bedrock이 관리자·사용자 영향을 한국어로 요약해 메일과 웹 페이지로 보여 줍니다.
+    </p>
+    <div class="tag-row">
+      <span class="tag hi">AWS Lambda</span>
+      <span class="tag hi">Amazon Bedrock</span>
+      <span class="tag hi">EventBridge Scheduler</span>
+      <span class="tag">Amazon S3</span>
+      <span class="tag">Amazon SES</span>
+      <span class="tag">CloudFront</span>
+      <span class="tag">AWS SAM</span>
+      <span class="tag">Python 3.13</span>
+    </div>
+  </div>
+
+  <!-- METRICS -->
+  <div class="metrics fade">
+    <div class="metric">
+      <div class="metric-val">21<span>조합</span></div>
+      <div class="metric-desc">7개 제품 × 3개 상태<br>매일 사전 계산</div>
+    </div>
+    <div class="metric">
+      <div class="metric-val">1,186<span>건</span></div>
+      <div class="metric-desc">로드맵 항목 전체<br>AI 영향 요약·한글 번역</div>
+    </div>
+    <div class="metric">
+      <div class="metric-val">1,643<span>개</span></div>
+      <div class="metric-desc">자동 테스트<br>네트워크·자격 증명 없이 실행</div>
+    </div>
+    <div class="metric">
+      <div class="metric-val">15<span>분</span></div>
+      <div class="metric-desc">자동 복구 주기<br>실패 시 사람 개입 없이 재시도</div>
+    </div>
+  </div>
+
+  <!-- PROBLEM / SOLUTION -->
+  <div class="sec fade">
+    <div class="sec-label">목표 &amp; 접근</div>
+    <div class="ps">
+      <div class="ps-box">
+        <div class="ps-head">목표</div>
+        <ul class="ps-list">
+          <li>Azure 버전과 같은 사용자 기능(매일 수집·분류·메일 알림)을 AWS에서 구현</li>
+          <li>Azure 프로젝트는 건드리지 않고 별도 디렉터리·별도 계정에서 진행</li>
+          <li>서울 리전 기준 비용 최소화 — NAT Gateway·상시 EC2 없이</li>
+          <li>코드에 액세스 키·시크릿을 두지 않는 보안 구성</li>
+        </ul>
+      </div>
+      <div class="ps-box sol">
+        <div class="ps-head">접근</div>
+        <ul class="ps-list">
+          <li>현행 Azure 코드를 먼저 분석해 설계·이행 계획·비용 계획 문서부터 작성</li>
+          <li>단계별(P1 수집 → P2 메일 → P3 AI·웹 페이지)로 나눠 단계마다 테스트 스택에서 검증 후 운영 반영</li>
+          <li>장애를 일부러 주입해 재시도·자동 복구·DLQ 재처리를 실제로 확인</li>
+          <li>모든 리소스에 <code>Project</code> 태그, 예산 알림 $1·$5로 비용 추적</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- ARCHITECTURE -->
+  <div class="sec fade">
+    <div class="sec-label">시스템 아키텍처</div>
+
+    <div style="margin-bottom: 8px;">
+      <div style="font-family: var(--mono); font-size: 12px; color: var(--ink); font-weight: 500; letter-spacing: 0.06em; margin-bottom: 12px;">① 일일 흐름 — 07:00 수집 · 08:00 메일 (KST)</div>
+      <svg width="100%" viewBox="0 0 740 300" style="display:block;">
+        <defs>
+          <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round"/>
+          </marker>
+        </defs>
+        <g font-family="var(--mono, monospace)" text-anchor="middle">
+          <!-- Scheduler -->
+          <rect x="10" y="40" width="112" height="60" rx="8" fill="#f0f0ec" stroke="#e2e2de"/>
+          <text x="66" y="66" font-size="12" fill="#444" font-weight="500">EventBridge</text>
+          <text x="66" y="84" font-size="10" fill="#555">07:00 수집 예약</text>
+          <line x1="122" y1="70" x2="150" y2="70" stroke="#aaa" stroke-width="1.5" marker-end="url(#a1)"/>
+          <!-- collector -->
+          <rect x="150" y="40" width="120" height="60" rx="8" fill="#eef3ff" stroke="#bfdbfe"/>
+          <text x="210" y="66" font-size="12" fill="#1558d6" font-weight="500">Lambda</text>
+          <text x="210" y="84" font-size="10" fill="#1558d6">collector</text>
+          <!-- API -->
+          <line x1="210" y1="40" x2="210" y2="22" stroke="#aaa" stroke-width="1.5"/>
+          <line x1="210" y1="22" x2="300" y2="22" stroke="#aaa" stroke-width="1.5" marker-end="url(#a1)"/>
+          <text x="370" y="26" font-size="10" fill="#555">M365 Roadmap 공개 API</text>
+          <!-- raw S3 -->
+          <line x1="270" y1="70" x2="300" y2="70" stroke="#aaa" stroke-width="1.5" marker-end="url(#a1)"/>
+          <rect x="300" y="40" width="120" height="60" rx="8" fill="#fffbeb" stroke="#fde68a"/>
+          <text x="360" y="66" font-size="12" fill="#92400e" font-weight="500">S3</text>
+          <text x="360" y="84" font-size="10" fill="#92400e">원본 raw/ (35일)</text>
+          <!-- branch -->
+          <line x1="420" y1="70" x2="450" y2="70" stroke="#aaa" stroke-width="1.5"/>
+          <line x1="450" y1="70" x2="450" y2="170" stroke="#aaa" stroke-width="1.5"/>
+          <!-- combo-worker -->
+          <line x1="450" y1="70" x2="474" y2="70" stroke="#aaa" stroke-width="1.5" marker-end="url(#a1)"/>
+          <rect x="474" y="40" width="128" height="60" rx="8" fill="#eef3ff" stroke="#bfdbfe"/>
+          <text x="538" y="66" font-size="12" fill="#1558d6" font-weight="500">combo-worker</text>
+          <text x="538" y="84" font-size="10" fill="#1558d6">21조합 병렬 계산</text>
+          <line x1="602" y1="70" x2="626" y2="70" stroke="#aaa" stroke-width="1.5" marker-end="url(#a1)"/>
+          <rect x="626" y="40" width="104" height="60" rx="8" fill="#fffbeb" stroke="#fde68a"/>
+          <text x="678" y="66" font-size="12" fill="#92400e" font-weight="500">S3</text>
+          <text x="678" y="84" font-size="10" fill="#92400e">조합 cache/</text>
+          <!-- digest -->
+          <line x1="450" y1="170" x2="474" y2="170" stroke="#aaa" stroke-width="1.5" marker-end="url(#a1)"/>
+          <rect x="474" y="140" width="128" height="60" rx="8" fill="#eef3ff" stroke="#bfdbfe"/>
+          <text x="538" y="166" font-size="12" fill="#1558d6" font-weight="500">digest</text>
+          <text x="538" y="184" font-size="10" fill="#1558d6">새·변경 항목 요약</text>
+          <line x1="602" y1="170" x2="626" y2="170" stroke="#aaa" stroke-width="1.5" marker-end="url(#a1)"/>
+          <rect x="626" y="140" width="104" height="60" rx="8" fill="#eef3ff" stroke="#bfdbfe"/>
+          <text x="678" y="166" font-size="12" fill="#1558d6" font-weight="500">Bedrock</text>
+          <text x="678" y="184" font-size="10" fill="#1558d6">Nova Pro</text>
+          <!-- site -->
+          <line x1="538" y1="200" x2="538" y2="230" stroke="#aaa" stroke-width="1.5" marker-end="url(#a1)"/>
+          <rect x="474" y="230" width="128" height="60" rx="8" fill="#fffbeb" stroke="#fde68a"/>
+          <text x="538" y="256" font-size="12" fill="#92400e" font-weight="500">S3 + CloudFront</text>
+          <text x="538" y="274" font-size="10" fill="#92400e">공개 웹 페이지</text>
+          <!-- mail -->
+          <rect x="10" y="230" width="112" height="60" rx="8" fill="#f0f0ec" stroke="#e2e2de"/>
+          <text x="66" y="256" font-size="12" fill="#444" font-weight="500">EventBridge</text>
+          <text x="66" y="274" font-size="10" fill="#555">08:00 메일 예약</text>
+          <line x1="122" y1="260" x2="150" y2="260" stroke="#aaa" stroke-width="1.5" marker-end="url(#a1)"/>
+          <rect x="150" y="230" width="120" height="60" rx="8" fill="#eef3ff" stroke="#bfdbfe"/>
+          <text x="210" y="256" font-size="12" fill="#1558d6" font-weight="500">summary-mailer</text>
+          <text x="210" y="274" font-size="10" fill="#1558d6">표·목록·영향 조립</text>
+          <line x1="270" y1="260" x2="300" y2="260" stroke="#aaa" stroke-width="1.5" marker-end="url(#a1)"/>
+          <rect x="300" y="230" width="120" height="60" rx="8" fill="#f0f0ec" stroke="#e2e2de"/>
+          <text x="360" y="256" font-size="12" fill="#444" font-weight="500">Amazon SES</text>
+          <text x="360" y="274" font-size="10" fill="#555">일일 메일 발송</text>
+          <!-- mailer reads S3 -->
+          <line x1="210" y1="230" x2="210" y2="160" stroke="#ccc" stroke-width="1" stroke-dasharray="4 3"/>
+          <line x1="210" y1="160" x2="440" y2="160" stroke="#ccc" stroke-width="1" stroke-dasharray="4 3"/>
+          <text x="325" y="152" font-size="10" fill="#999">조합 결과·AI 요약 읽기</text>
+        </g>
+      </svg>
+    </div>
+
+    <div style="margin: 28px 0 16px;">
+      <div style="font-family: var(--mono); font-size: 12px; color: var(--ink); font-weight: 500; letter-spacing: 0.06em; margin-bottom: 12px;">② 장애 복구 흐름</div>
+      <svg width="100%" viewBox="0 0 740 130" style="display:block;">
+        <defs>
+          <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="#888" stroke-width="1.5" stroke-linecap="round"/>
+          </marker>
+        </defs>
+        <g font-family="var(--mono, monospace)" text-anchor="middle">
+          <rect x="10" y="35" width="124" height="60" rx="8" fill="#f0f0ec" stroke="#e2e2de"/>
+          <text x="72" y="61" font-size="12" fill="#444" font-weight="500">EventBridge</text>
+          <text x="72" y="79" font-size="10" fill="#555">15분마다 reconcile</text>
+          <line x1="134" y1="65" x2="160" y2="65" stroke="#aaa" stroke-width="1.5" marker-end="url(#a2)"/>
+          <rect x="160" y="35" width="138" height="60" rx="8" fill="#eef3ff" stroke="#bfdbfe"/>
+          <text x="229" y="61" font-size="12" fill="#1558d6" font-weight="500">상태 점검</text>
+          <text x="229" y="79" font-size="10" fill="#1558d6">미완료 단계 다시 보내기</text>
+          <line x1="298" y1="65" x2="324" y2="65" stroke="#aaa" stroke-width="1.5" marker-end="url(#a2)"/>
+          <rect x="324" y="35" width="128" height="60" rx="8" fill="#eef3ff" stroke="#bfdbfe"/>
+          <text x="388" y="61" font-size="12" fill="#1558d6" font-weight="500">failure-recorder</text>
+          <text x="388" y="79" font-size="10" fill="#1558d6">최종 실패 기록</text>
+          <line x1="452" y1="65" x2="478" y2="65" stroke="#aaa" stroke-width="1.5" marker-end="url(#a2)"/>
+          <rect x="478" y="35" width="110" height="60" rx="8" fill="#f0f0ec" stroke="#e2e2de"/>
+          <text x="533" y="61" font-size="12" fill="#444" font-weight="500">SQS DLQ</text>
+          <text x="533" y="79" font-size="10" fill="#555">재처리 도구로 redrive</text>
+          <line x1="588" y1="65" x2="614" y2="65" stroke="#aaa" stroke-width="1.5" marker-end="url(#a2)"/>
+          <rect x="614" y="35" width="116" height="60" rx="8" fill="#fffbeb" stroke="#fde68a"/>
+          <text x="672" y="61" font-size="12" fill="#92400e" font-weight="500">CloudWatch</text>
+          <text x="672" y="79" font-size="10" fill="#92400e">경보 7개 → 메일</text>
+        </g>
+      </svg>
+    </div>
+    <div class="arch-note"><strong>설계 포인트</strong> — 같은 날짜를 두 번 수집하지 않도록 S3 조건부 쓰기로 <strong>임대(lease)</strong>를 잡고, 단계마다 상태 파일을 남겨 중간에 멈춰도 reconcile이 이어서 끝냅니다. 원본 내용 해시가 같으면 AI를 다시 부르지 않아 Bedrock 비용을 바뀐 항목에만 씁니다.</div>
+  </div>
+
+  <hr>
+
+  <!-- COMPARE -->
+  <div class="sec fade">
+    <div class="sec-label">Azure ↔ AWS 비교</div>
+    <table class="cmp-tbl">
+      <tr><th>구분</th><th>Azure 버전</th><th>AWS 버전</th></tr>
+      <tr><td>예약 실행</td><td>Power Automate 스케줄</td><td class="aws">EventBridge Scheduler (서울 시간대 cron)</td></tr>
+      <tr><td>연산</td><td>Azure Functions</td><td class="aws">Lambda 5개 — 수집·조합·AI 요약·메일·실패 기록</td></tr>
+      <tr><td>저장</td><td>Blob Storage 캐시 (24h TTL)</td><td class="aws">S3 — 원본·조합·AI 요약, 수명 주기로 자동 정리</td></tr>
+      <tr><td>메일</td><td>Exchange Online (Power Automate)</td><td class="aws">Amazon SES</td></tr>
+      <tr><td>AI</td><td>Azure OpenAI GPT-4.1</td><td class="aws">Bedrock Nova Pro — 관리자 영향 5분류 + 설명 한글 번역</td></tr>
+      <tr><td>사용자 조회</td><td>Copilot Studio 대화형 에이전트</td><td class="aws">CloudFront 정적 웹 페이지 (필터·검색)</td></tr>
+      <tr><td>장애 처리</td><td>로드맵 API 재시도 없음, AI 호출만 3회 시도</td><td class="aws">임대 + 단계별 상태 + 15분 reconcile + DLQ 재처리</td></tr>
+      <tr><td>보안</td><td>HTTP 함수 익명 호출(ANONYMOUS)</td><td class="aws">IAM Identity Center(SSO), 액세스 키 없음, 함수별 최소 권한</td></tr>
+      <tr><td>배포</td><td>포털·Power Platform 구성</td><td class="aws">AWS SAM 템플릿 하나로 전체 재현·삭제</td></tr>
+    </table>
+    <div class="honest">
+      <strong>달라진 점을 솔직하게</strong> — AWS 버전에는 Azure 버전의 <strong>Copilot 대화형 에이전트가 없습니다.</strong> 대신 누구나 열 수 있는 정적 웹 페이지에서 제품·상태·관리자 분류로 거르고 검색합니다. 대화형 조회(REST API)는 다음 단계로 계획만 되어 있고 아직 구현하지 않았습니다. 또 Azure 버전은 대화형 조회로 36개 제품을 실시간으로 볼 수 있었지만, AWS 버전은 Azure 일일 배치와 같은 <strong>7개 제품 × 3개 상태</strong>만 매일 미리 계산해 다룹니다.
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- WHAT I BUILT -->
+  <div class="sec fade">
+    <div class="sec-label">직접 설계 &amp; 구현한 것</div>
+    <ul class="built">
+      <li class="built-item">
+        <span class="built-n">01</span>
+        <div>
+          <div class="built-title">장애에 강한 수집기 <span class="built-badge">Lambda · S3 · SQS</span></div>
+          <div class="built-desc">S3 조건부 쓰기로 날짜별 임대를 잡아 동시 실행에도 한 번만 수집합니다. 저장 직후 멈추면 다음 reconcile이 저장된 원본을 재사용하고, 계속 실패하면 15분·30분·1시간…으로 간격을 늘리다 포기 경보를 보냅니다. DLQ에 쌓인 실패는 재처리 스크립트(기본 dry-run)로 되돌립니다.</div>
+        </div>
+      </li>
+      <li class="built-item">
+        <span class="built-n">02</span>
+        <div>
+          <div class="built-title">제품×상태 조합 계산과 새·변경 비교 <span class="built-badge">Lambda · S3</span></div>
+          <div class="built-desc">수집이 끝나면 21개 조합을 병렬로 계산해 저장하고, 전날 원본과 비교해 새로 생긴 항목과 상태·제목·일정이 바뀐 항목을 찾습니다. 조합 하나가 실패해도 나머지는 그대로 메일 표에 "실패"로 표시됩니다.</div>
+        </div>
+      </li>
+      <li class="built-item">
+        <span class="built-n">03</span>
+        <div>
+          <div class="built-title">AI 영향 분석 <span class="built-badge">Amazon Bedrock · Nova Pro</span></div>
+          <div class="built-desc">20건 샘플로 모델을 비교해 Nova Pro를 골랐습니다. 관리자 영향은 조치 필요·설정 가능·관리자용 새 기능·할 일 없음·판단 불가 다섯 가지 고정 문장으로 시작하게 해 화면에서 칩으로 보여 주고, 원문 설명의 한글 번역도 같은 호출로 받습니다. 내용 해시가 같은 항목은 다시 분석하지 않습니다.</div>
+        </div>
+      </li>
+      <li class="built-item">
+        <span class="built-n">04</span>
+        <div>
+          <div class="built-title">일일 요약 메일 <span class="built-badge">Amazon SES</span></div>
+          <div class="built-desc">새·변경 목록을 맨 위에, 항목마다 관리자 분류 칩과 영향 요약을 붙이고 제품×상태 건수 표는 아래에 둡니다. 메일 클라이언트 호환을 위해 표와 인라인 스타일만 썼고, AI 요약이 늦거나 실패하면 요약 없는 본문으로 제시간에 보냅니다. 수집 자체가 실패한 날은 별도 실패 메일이 갑니다.</div>
+        </div>
+      </li>
+      <li class="built-item">
+        <span class="built-n">05</span>
+        <div>
+          <div class="built-title">공개 웹 페이지 <span class="built-badge">S3 · CloudFront</span></div>
+          <div class="built-desc">프레임워크 없는 정적 페이지로 전체 항목을 제품·상태·관리자 분류로 거르고 제목·설명·번역을 검색합니다. 오늘 새로 생기거나 바뀐 항목이 맨 위에 오고, 설명은 한글 번역을 먼저 보여 주고 영문 원문은 접어 둡니다.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <hr>
+
+  <!-- SCREENSHOTS -->
+  <div class="sec fade">
+    <div class="sec-label">실제 동작 화면</div>
+
+    <div class="ss-block">
+      <div class="ss-block-label">① 공개 웹 페이지 — CloudFront</div>
+      <div class="ss-grid-2">
+        <div class="ss-card">
+          <img src="img/m365-aws/page-top.png" alt="웹 페이지 첫 화면" class="tall" onclick="openLb(this)">
+          <div class="ss-cap">
+            <div class="ss-cap-title">첫 화면 — 오늘 새·변경 항목이 위로</div>
+            <div class="ss-cap-sub">1,186개 항목 · 오늘 새로 생김 4개, 바뀜 16개 (2026-12-16)</div>
+          </div>
+        </div>
+        <div class="ss-card">
+          <img src="img/m365-aws/page-open.png" alt="설명 펼친 화면" class="tall" onclick="openLb(this)">
+          <div class="ss-cap">
+            <div class="ss-cap-title">설명 보기 — 한글 번역 먼저, 영문 원문은 접기</div>
+            <div class="ss-cap-sub">번역은 AI 요약과 같은 호출로 생성</div>
+          </div>
+        </div>
+      </div>
+      <div class="ss-grid-2" style="margin-top:12px;">
+        <div class="ss-card">
+          <img src="img/m365-aws/page-filter.png" alt="관리자 분류 필터" class="tall" onclick="openLb(this)">
+          <div class="ss-cap">
+            <div class="ss-cap-title">관리자 분류 필터 — "설정 가능"</div>
+            <div class="ss-cap-sub">80건 · 관리자가 켜거나 바꿀 수 있는 기능만</div>
+          </div>
+        </div>
+        <div class="ss-card">
+          <img src="img/m365-aws/page-mobile.png" alt="모바일 화면" class="tall" onclick="openLb(this)">
+          <div class="ss-cap">
+            <div class="ss-cap-title">모바일 폭</div>
+            <div class="ss-cap-sub">반응형 · 필터가 두 줄로 정리</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ss-block">
+      <div class="ss-block-label">② Amazon SES — 일일 요약 메일</div>
+      <div class="ss-grid-2">
+        <div class="ss-card">
+          <img src="img/m365-aws/mail.png" alt="일일 요약 메일" class="tall" onclick="openLb(this)">
+          <div class="ss-cap">
+            <div class="ss-cap-title">2026-12-16 08:00 메일</div>
+            <div class="ss-cap-sub">새 4건 · 변경 16건 · 항목별 관리자 분류와 영향 요약</div>
+          </div>
+        </div>
+        <div class="ss-card">
+          <div class="ss-todo">캡처 예정<br>CloudWatch 경보 또는 Lambda 모니터링</div>
+          <div class="ss-cap">
+            <div class="ss-cap-title">CloudWatch — 경보·실행 지표</div>
+            <div class="ss-cap-sub">경보 7개 · 함수별 실행·오류</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ss-block">
+      <div class="ss-block-label">③ AWS 인프라 — Lambda · Scheduler · S3</div>
+      <div class="ss-grid-3">
+        <div class="ss-card">
+          <div class="ss-todo">캡처 예정<br>Lambda 함수 목록</div>
+          <div class="ss-cap">
+            <div class="ss-cap-title">Lambda — 함수 5개</div>
+            <div class="ss-cap-sub">collector · combo-worker · digest · summary-mailer · failure-recorder</div>
+          </div>
+        </div>
+        <div class="ss-card">
+          <div class="ss-todo">캡처 예정<br>EventBridge 스케줄</div>
+          <div class="ss-cap">
+            <div class="ss-cap-title">EventBridge Scheduler</div>
+            <div class="ss-cap-sub">07:00 수집 · 08:00 메일 · 15분 reconcile</div>
+          </div>
+        </div>
+        <div class="ss-card">
+          <div class="ss-todo">캡처 예정<br>S3 버킷 구조</div>
+          <div class="ss-cap">
+            <div class="ss-cap-title">S3 — 원본·조합·AI 요약</div>
+            <div class="ss-cap-sub">raw/ · cache/ · ai/ · site/</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- VERIFY -->
+  <div class="sec fade">
+    <div class="sec-label">운영 &amp; 검증</div>
+    <ul class="built">
+      <li class="built-item">
+        <span class="built-n">01</span>
+        <div>
+          <div class="built-title">장애 주입 시험 <span class="built-badge">테스트 스택</span></div>
+          <div class="built-desc">운영 배포 전에 별도 스택에서 일부러 실패를 만들었습니다. 임대 직후 강제 종료(15분 24초 뒤 자동 인계 완료), 원본 저장 직후 종료(API 재호출 없이 재사용), 존재하지 않는 API 주소(재시도 → DLQ → 경보 → 지수 간격 재수집 → 포기 경보), 스케줄러 권한 제거(전달 실패가 DLQ로), 자정을 넘긴 실행까지 모두 설계대로 복구되는 것을 확인했습니다.</div>
+        </div>
+      </li>
+      <li class="built-item">
+        <span class="built-n">02</span>
+        <div>
+          <div class="built-title">자동 테스트 1,643개 <span class="built-badge">pytest · node</span></div>
+          <div class="built-desc">가짜 S3·HTTP·SQS로 네트워크와 자격 증명 없이 실행합니다. 모든 테스트에서 함수 코드의 S3 호출을 SAM 템플릿의 IAM 권한과 대조해, 권한이 빠지거나 넘치면 배포 전에 실패합니다.</div>
+        </div>
+      </li>
+      <li class="built-item">
+        <span class="built-n">03</span>
+        <div>
+          <div class="built-title">운영 안정성 <span class="built-badge">운영 스택</span></div>
+          <div class="built-desc">운영 배포 후 매일 07:00 수집이 첫 시도에 완료되고 경보가 모두 정상인지 확인했습니다. 리소스 태그·로그 보존 기간·S3 수명 주기도 점검 목록으로 검증했습니다.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <hr>
+
+  <!-- LESSONS -->
+  <div class="sec fade">
+    <div class="sec-label">운영하며 고친 문제</div>
+    <div class="lesson">
+      <div class="lesson-title">한글 번역이 저장되지 않음</div>
+      <dl>
+        <dt>증상</dt><dd>전체 백필 후 1,187건 중 번역이 0건 저장됨</dd>
+        <dt>원인</dt><dd>저장 직전 검증 함수가 요약만 남기고 번역 필드를 버림 — 백필·일일 두 경로 모두</dd>
+        <dt>조치</dt><dd>두 경로를 고치고 종단 테스트 추가, 재분석으로 전체 복구 (약 $1.8 추가 비용)</dd>
+      </dl>
+    </div>
+    <div class="lesson">
+      <div class="lesson-title">선택 기능이 "조치 필요"로 분류됨</div>
+      <dl>
+        <dt>증상</dt><dd>"기본값은 꺼져 있고 관리자가 켜야 쓸 수 있다"는 항목이 조치 필요로 분류 (위 메일 캡처의 4번째 항목)</dd>
+        <dt>원인</dt><dd>원문의 "must be enabled"를 필수 조치로 해석 — 규칙이 "opt-in·optional" 같은 단어만 보고 있었음</dd>
+        <dt>조치</dt><dd>"꺼져 있다가 켜야 쓰는 기능은 설정 가능" 규칙 추가, 모델로 재확인 후 해당 항목만 재분석해 1센트 미만으로 수정</dd>
+      </dl>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- COST -->
+  <div class="sec fade">
+    <div class="sec-label">비용</div>
+    <div class="todo-box">작성 예정 — 운영 7일 차 비용 점검(2026-12-18) 결과로 채웁니다.</div>
+  </div>
+
+  <hr>
+
+  <!-- STACK -->
+  <div class="sec fade">
+    <div class="sec-label">기술 스택</div>
+    <table class="stack-tbl">
+      <tr>
+        <td>Compute</td>
+        <td><div class="s-chips"><span class="s-chip">AWS Lambda (arm64)</span><span class="s-chip">Python 3.13</span><span class="s-chip">함수 5개</span></div></td>
+      </tr>
+      <tr>
+        <td>Schedule</td>
+        <td><div class="s-chips"><span class="s-chip">EventBridge Scheduler</span><span class="s-chip">Asia/Seoul cron</span><span class="s-chip">rate(15 minutes)</span></div></td>
+      </tr>
+      <tr>
+        <td>Storage</td>
+        <td><div class="s-chips"><span class="s-chip">Amazon S3</span><span class="s-chip">조건부 쓰기(If-Match)</span><span class="s-chip">수명 주기 규칙</span></div></td>
+      </tr>
+      <tr>
+        <td>AI</td>
+        <td><div class="s-chips"><span class="s-chip">Amazon Bedrock</span><span class="s-chip">Nova Pro (APAC 교차 리전)</span><span class="s-chip">Converse API</span></div></td>
+      </tr>
+      <tr>
+        <td>Delivery</td>
+        <td><div class="s-chips"><span class="s-chip">Amazon SES</span><span class="s-chip">CloudFront</span><span class="s-chip">정적 HTML·JS</span></div></td>
+      </tr>
+      <tr>
+        <td>Ops</td>
+        <td><div class="s-chips"><span class="s-chip">CloudWatch 경보 7개</span><span class="s-chip">SQS DLQ</span><span class="s-chip">SNS 알림</span><span class="s-chip">AWS Budgets</span></div></td>
+      </tr>
+      <tr>
+        <td>IaC · Security</td>
+        <td><div class="s-chips"><span class="s-chip">AWS SAM</span><span class="s-chip">IAM Identity Center(SSO)</span><span class="s-chip">함수별 최소 권한</span><span class="s-chip">Project 태그</span></div></td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- BOTTOM BAR -->
+  <div class="bottom-bar">sonjangwon.github.io</div>
+
+</div>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+  function openLb(img) {
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lb').classList.add('open');
+  }
+  function closeLb() { document.getElementById('lb').classList.remove('open'); }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+</script>
+</body>
+</html>
