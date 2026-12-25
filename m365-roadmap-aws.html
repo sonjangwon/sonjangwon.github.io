@@ -171,7 +171,14 @@ code { font-family: var(--mono); font-size: 12px; background: var(--tag); paddin
 .lesson dl { display: grid; grid-template-columns: 56px 1fr; gap: 4px 10px; font-size: 13px; color: var(--ink2); line-height: 1.7; }
 .lesson dt { font-family: var(--mono); font-size: 10px; color: var(--ink3); padding-top: 3px; letter-spacing: 0.08em; }
 .ss-todo { display: flex; align-items: center; justify-content: center; min-height: 200px; background: repeating-linear-gradient(45deg, #fafaf8, #fafaf8 10px, #f3f3ef 10px, #f3f3ef 20px); color: var(--ink3); font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; text-align: center; padding: 20px; }
-.todo-box { border: 1.5px dashed #d4d4cf; border-radius: 10px; padding: 26px; text-align: center; color: var(--ink3); font-size: 13px; background: var(--white); }
+.cost-metrics { grid-template-columns: repeat(3, 1fr); margin-bottom: 14px; }
+.cost-metrics .metric-val { font-size: 28px; }
+.cost-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.cost-card { background: #f8faff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 18px 20px; }
+.cost-card-title { font-weight: 700; font-size: 14px; color: var(--ink); margin-bottom: 6px; }
+.cost-card-desc { font-size: 13px; color: var(--ink2); line-height: 1.65; }
+.cost-src { margin-top: 10px; text-align: right; font-size: 11px; color: var(--ink3); }
+@media (max-width: 640px) { .cost-metrics, .cost-cards { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .cmp-tbl td:first-child { width: 80px; } .cmp-tbl th, .cmp-tbl td { padding: 9px 10px; } }
 </style>
 </head>
@@ -495,7 +502,35 @@ code { font-family: var(--mono); font-size: 12px; background: var(--tag); paddin
   <!-- COST -->
   <div class="sec fade">
     <div class="sec-label">비용</div>
-    <div class="todo-box">작성 예정 — 운영 7일 차 비용 점검(2026-12-18) 결과로 채웁니다.</div>
+    <div class="metrics cost-metrics">
+      <div class="metric">
+        <div class="metric-val">≈ $0.01<span> /일</span></div>
+        <div class="metric-desc">평소 운영비<br>S3 + 바뀐 날만 Bedrock</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">≈ $3.9<span> 1회</span></div>
+        <div class="metric-desc">첫 전체 AI 분석<br>기존 1,190건을 한 번에</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">$0</div>
+        <div class="metric-desc">고정 비용<br>서버·NAT Gateway·VPC 없음</div>
+      </div>
+    </div>
+    <div class="cost-cards">
+      <div class="cost-card">
+        <div class="cost-card-title">상시 리소스 없음</div>
+        <div class="cost-card-desc">Lambda·S3·SES로만 구성해 호출한 만큼만 과금. Lambda와 CloudWatch는 무료 사용량 안에서 동작</div>
+      </div>
+      <div class="cost-card">
+        <div class="cost-card-title">바뀐 항목만 AI 분석</div>
+        <div class="cost-card-desc">항목별 내용 해시를 비교해 새로 생기거나 바뀐 항목만 Bedrock에 전달</div>
+      </div>
+      <div class="cost-card">
+        <div class="cost-card-title">비용 추적</div>
+        <div class="cost-card-desc">모든 리소스에 <code>Project</code> 태그, Budgets 알림과 Cost Explorer로 일별 확인</div>
+      </div>
+    </div>
+    <div class="cost-src">2026년 12월 Cost Explorer 실측</div>
   </div>
 
   <hr>
